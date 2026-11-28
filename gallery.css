@@ -36,6 +36,7 @@ h1, h2, p, figure { margin: 0; }
 main:focus { outline: none; }
 
 .hero { position: relative; display: grid; align-items: center; min-height: clamp(560px, 84vh, 810px); padding-block: clamp(64px, 10vh, 122px); overflow: hidden; isolation: isolate; background: #e8dbd8; }
+.hero-fill { display: none; }
 .hero-backdrop { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; object-position: 50% 50%; filter: blur(1.8px) saturate(1.06) brightness(1.01); z-index: -3; }
 .hero-veil { position: absolute; inset: 0; z-index: -2; pointer-events: none; background: linear-gradient(90deg, #f9f8f5f7 0%, #f9f8f5e6 30%, #f9f8f5a8 46%, #f9f8f53d 64%, #f9f8f50f 100%); }
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 14%; z-index: 0; pointer-events: none; background: linear-gradient(180deg, transparent, var(--paper)); }
@@ -316,6 +317,22 @@ body:has(dialog[open]) { overflow: hidden; }
   .viewer-counter { margin-right: 4px; font-size: .78rem; }
   .work-index { margin-bottom: 16px; }
   .dialog-copy { padding: 24px 22px 34px; overflow: visible; }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  /* 手机竖屏：画幅保持横向长条（不裁切、不拉长），文字与按钮直接压在画面上 */
+  .hero { display: grid; align-items: center; min-height: calc(100vw / 2.015); padding: 0; background: #ecdeda; }
+  .hero-fill { display: none; }
+  .hero-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; filter: none; -webkit-mask-image: none; mask-image: none; }
+  .hero-veil { background: linear-gradient(100deg, #f9f8f5ea 0%, #f9f8f5bd 32%, #f9f8f54d 62%, #f9f8f500 100%); }
+  .hero::after { display: none; }
+  .hero-inner { padding-block: clamp(10px, 3.2vw, 18px); }
+  .hero .eyebrow { font-size: .5625rem; letter-spacing: .2em; }
+  .hero h1 { font-size: clamp(1.28rem, 6.4vw, 1.7rem); margin-block: 4px 9px; line-height: .96; text-shadow: 0 0 16px #f9f8f5c9; }
+  :lang(zh-CN) .hero h1 { font-size: clamp(1.24rem, 6.3vw, 1.66rem); }
+  .hero-sub { margin-top: .44em; letter-spacing: .3em; }
+  .hero-links { gap: 8px 13px; }
+  .hero-links .text-link { min-height: 37px; padding: .44rem .82rem; font-size: .8rem; }
+  .hero-links .quiet-link { font-size: .8rem; padding-block: 8px; }
 }
 @media (max-width: 355px) {
   .wrap { width: calc(100% - 28px); }
